@@ -14,14 +14,14 @@ SENSOR_PATH = "/Vision_plate"
 # when the script starts.
 BALL_DIAMETERS_MM = {
     "red": 100,
-    "green": 50,
-    "blue": 150,
+    "green": 150,
+    "blue": 50,
 }
 
 MIN_CHANNEL = 30
 MIN_COLOR_MARGIN = 15
 MIN_DIAMETER_PX = 3
-SHOW_PREVIEW = False # Change to TRUE for the live
+SHOW_PREVIEW = True # Change to TRUE for the live
 
 
 def connected_blobs(mask):
