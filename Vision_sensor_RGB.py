@@ -14,8 +14,8 @@ SENSOR_PATH = "/Vision_plate"
 # when the script starts.
 BALL_DIAMETERS_MM = {
     "red": 100,
-    "green": 500,
-    "blue": 800,
+    "green": 50,
+    "blue": 150,
 }
 
 MIN_CHANNEL = 30
@@ -110,7 +110,7 @@ def main():
     import coppeliasim_zmqremoteapi_client as zmq
 
     print(f"Connecting to CoppeliaSim and looking for {SENSOR_PATH}...", flush=True)
-    client = zmq.RemoteAPIClient(host="127.0.0.1", port=23001)
+    client = zmq.RemoteAPIClient(host="127.0.0.1", port=23000)
     print("Contacting the simulator on localhost:23001...", flush=True)
     sim = client.getObject("sim")
     print(f"Simulator responded. Looking up {SENSOR_PATH}...", flush=True)
@@ -182,8 +182,11 @@ def main():
 
                 cx, cy, cz = camera_xyz
                 wx, wy, wz = world_xyz
-                sim.setStringSignal("vision_ball_world_xyz", sim.packFloatTable(world_xyz.tolist()))
-
+                #sim.setStringSignal("vision_ball_world_xyz", sim.packFloatTable(world_xyz.tolist()))
+                radius_m = diameters_m[color] / 2.0
+                payload = sim.packFloatTable([float(wx), float(wy), float(wz), radius_m])
+                sim.setStringSignal("vision_ball_world_xyz", payload)
+                
             time.sleep(0.05)
     except KeyboardInterrupt:
         pass
