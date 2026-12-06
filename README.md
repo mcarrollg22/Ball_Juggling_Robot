@@ -17,7 +17,9 @@ this problem? Summarize the final deliverable (i.e. what you will eventually dem
 
 The idea of a ball juggling robot started with wanting to involve a responsive robot with a moving object. We wanted to integrate multiple components that were covered in the course, including a vision sensor and IK solver, which resulted in using a Franka Emika Panda with a plate as an end-effector. The vision sensor is placed in the center of the plate to track the ball's movement.
 
+<p align="center">
 <img width="188" height="206" alt="image" src="https://github.com/user-attachments/assets/cddc8fea-2bb7-430c-905f-6f5bc73bc852" />
+</p>
 
 The demonstration involves two separate models, one with plate tilt and one with plate bounce.
 
