@@ -84,7 +84,7 @@ _IK Solver_
 
 
 ## Results: 
-The results section should contain images of your final implementation, GIFs of some part of your system
+SHOULD REMOVE: The results section should contain images of your final implementation, GIFs of some part of your system
 in action. You can embed mp4 videos of your working implementation into the page by first uploading it
 to YouTube. It should go over any quantitative data you might have gathered which can be presented as a
 table, or a graphical plot. Also, talk about the performance qualitatively. Then discuss if the
@@ -92,5 +92,7 @@ implementation met the team’s pre-determined metrics of success. If it did, wh
 not, then what could have been done instead (offer some suggestions).
 
 ## Conclusion: 
-Summarize what you did, and the result that you achieved. Discuss how the work can be further developed
+SHOULD REMOVE: Summarize what you did, and the result that you achieved. Discuss how the work can be further developed
 or improved in the future.
+
+
