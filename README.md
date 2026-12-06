@@ -1,13 +1,13 @@
 # Franka Emika Panda Ball Juggling 
 
 ## Team Members & Roles: 
-Maya Carroll: Impact Dynamics, Strike Control & Curved End-Effector Design
+**Maya Carroll: Impact Dynamics, Strike Control & Curved End-Effector Design**
 Modeled the balls projectile kinematics and energy conservation during ball-plate collision. Implemented minimum-jerk trajectory to sustain energy of the ball at each bounce. Designed a 12 piece cuboid paddle to decrease horizontal ball motion.
 
-Abnar Fatima: Inverse Kenimatics, Performance Validation
+**Abnar Fatima: Inverse Kenimatics, Performance Validation**
 Implemented 2 inverse kinematics solver's for Franka arm, one in joint-space another in task space. Constructed performance tests to validate simulation results.
 
-Jin Kim: Ball Dynamics, Plate Orientation Control & Vision-Based State Estimate 
+**Jin Kim: Ball Dynamics, Plate Orientation Control & Vision-Based State Estimate** 
 Created a projectile based model accounting for restitution to calculate correct plate orientation to minimize changes in the x-y ball velocity. 
 **add stuff about vision here**
 
@@ -16,8 +16,7 @@ implementation of a certain component of the project? Did they analyze or run ex
 implementation to gather results or data? Did they help plot the data and write up the project description?
 
 ## Introduction: 
-SHOULD REMOVE: What is the motivation for choosing this problem? What ECSE 373robotics concepts are you using to solve
-this problem? Summarize the final deliverable (i.e. what you will eventually demo)
+SHOULD REMOVE: What is the motivation for choosing this problem? What ECSE 373robotics concepts are you using to solve this problem? Summarize the final deliverable (i.e. what you will eventually demo)
 
 The idea of a ball juggling robot started with wanting to involve a responsive robot with a moving object. We wanted to integrate multiple components that were covered in the course, including a vision sensor and IK solver, which resulted in using a Franka Emika Panda with a plate as an end-effector. The vision sensor is placed in the center of the plate to track the ball's movement.
 
@@ -29,12 +28,11 @@ The demonstration involves two separate models, one with plate tilt and one with
 
 First, in the plate-tilt model, the robot tilts the plate based on the ball's position and velocity captured by the vision sensor. This model also includes the randomly chosen color that determines the diameter of the ball. The robot can respond to recognize the different-sized ball using the vision sensor and can adapt the calculation of the tilt angle based on that information.
 
-ADD A SECTION ABOUT THE SECOND DEMONSTRATION, PLATE BOUNCE
+Second, the plate bounce model, the robot uses the balls exact position and velocity in the z-direction throughout its free fall to predict the time of impact using a simple model of projectile motion. From this time prediction the robot analyzes if the ball is within a set threshold to begin its upward striking motion otherwise the robot stays in its original position. When striking is initiated the robot uses a min-jerk path trajectory to hold plate orientation constant throughout its upward motion so that halfway through its motion the hit on the ball is completely upward.
 
 
 ## Approach: 
-SHOULD REMOVE: What are the main “building blocks” of your system? How did you implement each of them? Why did you
-choose to implement them this way? How did the ECSE 373 concepts you learned inform your approach to
+SHOULD REMOVE: What are the main “building blocks” of your system? How did you implement each of them? Why did you choose to implement them this way? How did the ECSE 373 concepts you learned inform your approach to
 each part? What experiments did you conduct and what data did you gather to measure the performance
 of the system or define success? Include a summary flow chart of how different components in your
 implementation interface with each other. What messages or data are passed between components?
