@@ -31,7 +31,7 @@ SHOULD REMOVE: What are the main “building blocks” of your system? How did y
 choose to implement them this way? How did the ECSE 373 concepts you learned inform your approach to
 each part? What experiments did you conduct and what data did you gather to measure the performance
 of the system or define success? Include a summary flow chart of how different components in your
-implementation interface with each other. What messages or data is passed between components?
+implementation interface with each other. What messages or data are passed between components?
 
 Our design involved two main building blocks, the ball and robot. The position of the ball was measured with the vision sensor in Python; then the information was sent over to CoppeliaSim to the robot, which calculated the tilt angle or the plate bounce that set the target point for the IK solver to move the robot's end-effector to. Then, the robot's end-effector shaped as a plate would interact with the ball, resetting its position, and subsequently starting the process flow loop again. 
 
