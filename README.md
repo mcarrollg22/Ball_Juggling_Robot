@@ -33,10 +33,10 @@ each part? What experiments did you conduct and what data did you gather to meas
 of the system or define success? Include a summary flow chart of how different components in your
 implementation interface with each other. What messages or data are passed between components?
 
-Our design involved two main building blocks, the ball and robot. The position of the ball was measured with the vision sensor in Python; then the information was sent over to CoppeliaSim to the robot, which calculated the tilt angle or the plate bounce that set the target point for the IK solver to move the robot's end-effector to. Then, the robot's end-effector shaped as a plate would interact with the ball, resetting its position, and subsequently starting the process flow loop again. 
+Our design involved two main building blocks, the ball and robot. The position of the ball was measured with the vision sensor in Python; then the information was sent over to CoppeliaSim to the robot, which calculated the tilt angle or the plate bounce that set the target point for the IK solver to move the robot's end-effector to. Then, the robot's end-effector shaped as a plate would interact with the ball, resetting its position and subsequently starting the process flow loop again. 
 
 <p align="center">
-<img width="656" height="352" alt="image" src="https://github.com/user-attachments/assets/19662845-2876-495f-952e-d351f6bd9d53" />
+<img width="984" height="176" alt="image" src="https://github.com/user-attachments/assets/19662845-2876-495f-952e-d351f6bd9d53" />
 </p>
 
 **Ball:** 
