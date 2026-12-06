@@ -33,19 +33,23 @@ each part? What experiments did you conduct and what data did you gather to meas
 of the system or define success? Include a summary flow chart of how different components in your
 implementation interface with each other. What messages or data is passed between components?
 
-Our design involved two main building blocks, the ball and robot. 
+Our design involved two main building blocks, the ball and robot. The position of the ball was measured with the vision sensor in Python; then the information was sent over to CoppeliaSim to the robot, which calculated the tilt angle or the plate bounce that set the target point for the IK solver to move the robot's end-effector to. Then, the robot's end-effector shaped as a plate would interact with the ball, resetting its position, and subsequently starting the process flow loop again. 
+
+<p align="center">
+<img width="328" height="176" alt="image" src="https://github.com/user-attachments/assets/19662845-2876-495f-952e-d351f6bd9d53" />
+</p>
 
 **Ball:** 
 
 We first began the project by relying on CoppeliaSim's natural ball dynamics. However, we soon found the difficulty of maneuvering our robot with these natural ball dynamics and decided to proceed with more constrained ball dynamics, so that we can expect the ball's behavior when it hits the plate. 
 
-In order to confirm the mathematics, we first replicated the ball's expected behavior in Excel. By using a set initial horizontal velocity and restitution, e, how much of the normal speed the ball retains as it rebounds in the opposite direction, we were able to find the theta, tilt angle for the plate to set the horizontal velocity of the ball after it hits the plate equal to zero to bounce the ball straight up again. In CoppeliaSim, the ball's restitution was set to 0.8. In addition, we set the ball's gravity to 0.5g to increase the time of ball drop, giving our vision sensor more time to calculate the position. 
+In order to confirm the mathematics, we first replicated the ball's expected behavior in Excel for 10 bounces, which became our measurement of success in the simulation. By using a set initial horizontal velocity and restitution, e, how much of the normal speed the ball retains as it rebounds in the opposite direction, we were able to find the theta, tilt angle for the plate to set the horizontal velocity of the ball after it hits the plate equal to zero to bounce the ball straight up again. In CoppeliaSim, the ball's restitution was set to 0.8. In addition, we set the ball's gravity to 0.5g to increase the time of ball drop, giving our vision sensor more time to calculate the position. 
 
 <p align="center">
 <img width="938" height="527" alt="image" src="https://github.com/user-attachments/assets/7299ba30-5876-436e-b23c-78d23d63a3c4" />
 </p>
 
-Another component of the ball was randomized color. In our project, we had three distinct colors - red, blue, and green - that each represented a different diameter as shown below. 
+Another component of the ball was randomized color, which was done through CoppeliaSim. In our project, we had three distinct colors - red, blue, and green - that each represented a different diameter as shown below. 
 
 <p align="center">
 <img width="234" height="92" alt="image" src="https://github.com/user-attachments/assets/21736c48-e2a9-4c0c-b394-526821925ead" />
@@ -53,7 +57,26 @@ Another component of the ball was randomized color. In our project, we had three
 
 **Robot:** 
 
-Using the information gathered from Excel and the restitution of the ball, 0.8, we moved the plate so that when a theta angle is calculated, the robot will turn the plate around the world's Y axis. In order to avoid the magnitude of the angle keeping on adding up, each time theta  = 0°, the orientation is saved so that the new angles apply to that orientation, not to the previous angle. To avoid large tilts that push the ball out of the robot's movement range, we set the maximum magnitude of the angle to 5°. Lastly, in order to ensure that 
+_Computer Vision_
+One of the demonstrated main course concepts is computer vision. Computer vision detected the ball's color and the position. Using the RGB code scale, the Python code recognized the randomized color and assigned the known diameter of that ball to the position calculation. First, we calculated the left, right, bottom, and top pixel locations of the ball to figure out the current diameter and the center of the ball. Then, by comparing the known to the current diameter, we measured how far the current center of the ball is from the center of the image in pixels and converted it to the position in the camera's frame.
+
+<p align="center">
+<img width="385" height="41" alt="image" src="https://github.com/user-attachments/assets/f132c44c-30d6-4d09-9013-0100a7a57500" />
+</p>
+
+Then, using the camera's position in the world frame, the position in the camera's frame was converted to the position in the world's frame using a rotation matrix. 
+
+<p align="center">
+<img width="425" height="26" alt="image" src="https://github.com/user-attachments/assets/88c7a030-89ef-4cf7-abbc-4d4b06d9b3ea" />
+</p>
+
+_Tilt Angle of the Plate_
+Using the information gathered from Excel and the restitution of the ball, 0.8, we moved the plate so that when a theta angle is calculated, the robot will turn the plate around the world's Y axis. In order to avoid the magnitude of the angle keeping on adding up, each time theta  = 0°, the orientation is saved so that the new angles apply to that orientation, not to the previous angle. To avoid large tilts that push the ball out of the robot's movement range, we set the maximum magnitude of the angle to 5°. Lastly, when the impact speed was below 0.2 m/s, the angle was set to 0°, which is shown when the ball is balanced on top of the plate in the end of the simulation. 
+
+_Bouncing of the Plate_
+
+
+_IK Solver_
 
 
 ## Results: 
