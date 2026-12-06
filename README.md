@@ -35,7 +35,7 @@ implementation interface with each other. What messages or data is passed betwee
 
 Our design involved two main building blocks, the ball and robot. 
 
-Ball: 
+_Ball:_ 
 
 We first began the project by relying on CoppeliaSim's natural ball dynamics. However, we soon found the difficulty of maneuvering our robot with these natural ball dynamics and decided to proceed with more constrained ball dynamics, so that we can expect the ball's behavior when it hits the plate. 
 
@@ -48,10 +48,10 @@ In order to confirm the mathematics, we first replicated the ball's expected beh
 Another component of the ball was randomized color. In our project, we had three distinct colors - red, blue, and green - that each represented a different diameter as shown below. 
 
 <p align="center">
-<img width="234" height="160" alt="image" src="https://github.com/user-attachments/assets/df8866b3-35d9-4805-9078-0bd70e38a588" />
+<img width="234" height="92" alt="image" src="https://github.com/user-attachments/assets/21736c48-e2a9-4c0c-b394-526821925ead" />
 </p>
 
-Robot: 
+_Robot:_ 
 
 Using the information gathered from Excel and the restitution of the ball, 0.8, we moved the plate so that when a theta angle is calculated, the robot will turn the plate around the world's Y axis. In order to avoid the magnitude of the angle keeping on adding up, each time theta  = 0°, the orientation is saved so that the new angles apply to that orientation, not to the previous angle. To avoid large tilts that push the ball out of the robot's movement range, we set the maximum magnitude of the angle to 5°. Lastly, in order to ensure that 
 
