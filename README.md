@@ -60,6 +60,7 @@ Another component of the ball was randomized color, which was done through Coppe
 **Robot:** 
 
 _Computer Vision_
+
 One of the demonstrated main course concepts is computer vision. Computer vision detected the ball's color and the position. Using the RGB code scale, the Python code recognized the randomized color and assigned the known diameter of that ball to the position calculation. First, we calculated the left, right, bottom, and top pixel locations of the ball to figure out the current diameter and the center of the ball. Then, by comparing the known to the current diameter, we measured how far the current center of the ball is from the center of the image in pixels and converted it to the position in the camera's frame.
 
 <p align="center">
@@ -73,6 +74,7 @@ Then, using the camera's position in the world frame, the position in the camera
 </p>
 
 _Tilt Angle of the Plate_
+
 Using the information gathered from Excel and the restitution of the ball, 0.8, we moved the plate so that when a theta angle is calculated, the robot will turn the plate around the world's Y axis. In order to avoid the magnitude of the angle keeping on adding up, each time theta  = 0°, the orientation is saved so that the new angles apply to that orientation, not to the previous angle. To avoid large tilts that push the ball out of the robot's movement range, we set the maximum magnitude of the angle to 5°. Lastly, when the impact speed was below 0.2 m/s, the angle was set to 0°, which is shown when the ball is balanced on top of the plate in the end of the simulation. 
 
 _Bouncing of the Plate_
