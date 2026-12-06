@@ -25,6 +25,8 @@ The demonstration involves two separate models, one with plate tilt and one with
 
 First, in the plate-tilt model, the robot tilts the plate based on the ball's position and velocity captured by the vision sensor. This model also includes the randomly chosen color that determines the diameter of the ball. The robot can respond to recognize the different-sized ball using the vision sensor and can adapt the calculation of the tilt angle based on that information.
 
+ADD A SECTION ABOUT THE SECOND DEMONSTRATION, PLATE BOUNCE
+
 
 ## Approach: 
 SHOULD REMOVE: What are the main “building blocks” of your system? How did you implement each of them? Why did you
