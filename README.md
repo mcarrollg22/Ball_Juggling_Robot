@@ -1,4 +1,3 @@
-<img width="829" height="429" alt="Screenshot 2026-12-06 at 9 57 23 PM" src="https://github.com/user-attachments/assets/89d12825-ea4c-43b4-a0cd-e2cc5b21252e" />
 # Franka Emika Panda Ball Juggling 
 
 ## Team Members & Roles: 
@@ -73,8 +72,6 @@ Using the information gathered from Excel and the restitution of the ball, 0.8, 
 
 _Bouncing of the Plate_
 
-SHOULD REMOVE: What are the main “building blocks” of your system? How did you implement each of them? Why did you choose to implement them this way? How did the ECSE 373 concepts you learned inform your approach to each part? What experiments did you conduct and what data did you gather to measure the performance of the system or define success? Include a summary flow chart of how different components in your implementation interface with each other. What messages or data are passed between components?
-
 <p align="center">
 <img width="796" height="427" alt="Screenshot 2026-12-06 at 6 11 40 PM" src="https://github.com/user-attachments/assets/5f0cf8cf-7cb2-4f67-b456-794d44f3435a" />
 </p>
@@ -84,16 +81,21 @@ For striking the ball using the robot there were a few key components in the sys
 </p>
 Initially we tried using the cameras prediction of the z-positon and z-velocity of the ball but that system failed since the time step of the CoppeliaSim simulation was too slow. The data from the camera gave too sparse of readings which lead to delays in the movement of the arm.
 
+
 After estimating a predicted time of impact the program then calculates if that time is less than half of the duration (the time (seconds) it takes to complete 1 upward or downward motion). The timing had to be half of the duration before it started its motion since we want the plate to strike the ball halfway through its minimum-jerk trajectory to maximize the force of the hit on the ball. The program checks if t<= duration/2 (0.06s) and sets the goal position for the arm accordingly:
 - FALSE: zGoal = resting height + hit height
 - TRUE: zGoal = resting height
+
+
 note: hit height (0.04m) is the distance the arm will travel in one upward or downward motion. Resting height is the robots initial height of the plate before the motion occured.
+
 
 After the goal height is set that information is sent to the minimum jerk equations to calculate incremental next position of the plate to smoothly reach zGoal.
 <p align="center">
 <img width="870" height="264" alt="Screenshot 2026-12-06 at 9 40 36 PM" src="https://github.com/user-attachments/assets/be88eb02-8b03-44a5-bb79-53fba2234e12" />
 </p>
-Note: xi = initial pose, xf = 
+Note: xi = initial pose where z=resting height, xf = zGoal
+After the plates pose is sent to the IK solver to return joint angles to move the robot arm to the desired position.
 
 
 _IK Solver_
