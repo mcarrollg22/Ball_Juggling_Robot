@@ -97,23 +97,21 @@ After the goal height is set, that information is sent to the minimum jerk equat
 </p>
 
 Note: xi = initial pose where z=resting height, xf = zGoal
-After the plates pose is sent to the IK solver to return joint angles to move the robot arm to the desired position.
+After the plate's pose is sent to the IK solver to return joint angles to move the robot arm to the desired position.
 
+We decided to use this approach for hitting the ball since for the ball to move back upward and gain energy we needed to have the plate apply a net upward force on top of the ball. That is why we chose to use the minimum jerk motion trajectory since it applies an accelerating motion of the plate, meaning it will apply a force onto the ball.
 
-We decided to use this approach for hitting the ball since for the ball to move back upward and gain energy we needed to have the plate apply a net upward force on top the ball. That is why we chose to use the minimum jerk motion trajectory since it applies an accelerating motion of the plate meaning it will apply a force onto the ball.
+One major problem that was encountered was the drift of the ball when it was hit. After each hit, the ball has a small movement in the x-y direction, and at times this would cause the ball to move out of the arm's reach, causing the Jacobian in the IK solver to contain a singularity. To diminish the effects of sideways motion, we tried to have a new component at the end-effector. We designed a 12-cuboid curved bowl to place at the end of the robot arm in hopes of decreasing the ball's sideways motion during each bounce. The only problem with this model is that due to the bowl shape the height of the strike is different at each point on the bowl since the z-positions are higher at different points. Therefore, this made the simple projectile model less effective since the plate would end up striking the ball higher than its initially intended height. The other problem we found with the bowl shape is that part of the ball's energy was dissipated into its x-y motion; therefore, the total energy conserved was less, causing the ball to bounce less.
 
+<p align="center">
+<img width="800" height="634" alt="ezgif com-video-to-gif-converter (8)" src="https://github.com/user-attachments/assets/01ff29a2-a181-4069-a1b2-a8bf8b13a6fd" />
 
-One major problem that was encountered was the drift of the ball when it was hit. After each hit the ball has a small movement in the x-y direction and at times this would cause the ball to move out of the arms reach causing the jacobian in the IK solver to contain a singularity. To diminish the effects of sideways motion we tried to have a new component at the end-effector. We designed a 12-cuboid curved bowl to place at the end of the robot arm in hopes to decrease the ball's sideways motion during each bounce. The only problem with this model is that due to the bowl shape the height of the strike is different at each point on the bowl since the z-positions are higher at different points. Therefore this made the simple projectile model less effective since the plate would end up striking the ball higher than its initially intended height. The other problem we found with the bowl shape is that the part of the balls energy was dissipated into its x-y motion therefore the total energy conserved was less causing the ball the bounce less.
-
-[Add gif on slide 19 with bowl]
 <img width="384" height="382" alt="Screenshot 2026-12-06 at 10 21 10 PM" src="https://github.com/user-attachments/assets/ba6869a3-5b76-4222-abe3-58b031342d32" />
+</p>
 
+The other approach to decrease the ball's sideways motion was implementing the plate tilt explained above. This model in practice worked with the ball striking the plate but the resulting motion of the ball due to the plate tilt was more pronounced due to the added energy to the ball.
 
-The other approach to decrease the balls sideways motion was implementing the plate tilt explained above. This model in practice worked with the ball striking the plate but the resulting motion of the ball due to the plate tilt were more pronounces due to the added energy to the ball.
-
-
-To test how effective striking the ball with the plate tilt was we compared the number of bounces the ball had with a striking arm versus a non-striking arm. A successful bounce was considered to be the ball hitting off of the top face of the plate with the arm not in a gimbal lock. The summary of these finding can be found in the results section below.
-
+To test how effective striking the ball with the plate tilt was, we compared the number of bounces the ball had with a striking arm versus a non-striking arm. A successful bounce was considered to be the ball hitting off of the top face of the plate with the arm not in a gimbal lock. The summary of these findings can be found in the results section below.
 
 _IK Solver_
 
