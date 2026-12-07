@@ -97,6 +97,19 @@ Note: xi = initial pose, xf =
 
 _IK Solver_
 
+We used the built in CoppeliaSim IK solver to calculate how to move the robot to the ball given the ball’s location in world coordinates from the camera vision. The robot’s code then moves the robot to the new location, and the camera recalculates the ball’s position and updates its location. 
+
+Since the robot’s default position had the plate pointing down, the initial target point for the IK solver is directly above joint 8 with the z-axis of the target point pointing up, in order to flip the orientation of the robot. This worked in correctly orienting the plate because the IK solver also matches the orientation of the trackpoint. We also used sim.setObjectQuaternation to set the orientation of the plate to be up, in the beginning of the code. 
+
+One challenge we encountered was keeping the plate pointing up while the robot moves, so that the camera can be oriented correctly. Originally we did not implement a path planner that calculates the IK of multiple points to the endpoint. The IK solver used sim.moveToConfig, which has its own trajectory generator. This resulted in the robot taking random paths, and would sometimes take long routes to the next target point. Because it wouldn’t always go straight or tilt the camera, the robot would miss the ball. 
+
+One of the ways we tried to fix this was changing the movCallBack function. Looking at the IK solver, sim.moveToConfig calls the movCallBack function after each step, as it solves for the path. We tried to set the plate’s position in this movCallBack function using sim.setObjectQuaternation, but this did not work very well to keep the plate pointing up. 
+
+We then tried the IK solver from our ECSE 373 class assignment 4 part 3 demo for smoother motion that kept the plate flat. At first, it worked well and we got it to follow the ball and bounce up to 4 times (without tilt). However, the ball would bounce out of reach and the solver would fail. But as we integrated color into the computer vision, the python code changed from moving the trackpoint using the move_to function in the Target script to sending the coordinates as a signal. For some reason, this led to the robot freaking out, and we weren’t able to get this IK solver to work. 
+
+As a result, we decided to switch back to the previous IK solver from our ECSE 373 class Lab 7. This IK solver worked better with the new python code. When it did go straight, it worked well and kept the ball bouncing until it lost energy and balanced on the plate, then rolled off. 
+
+We also later tried a minJerk path planner that calculates points along a minimum jerk trajectory for a given time duration. Finding the right duration took some tweaking, but this implementation led to less random motion. However, the ball would sometimes bounce out of range. In the future, we can experiment with this implementation and possibly increase the tilt for a higher success rate. 
 
 ## Results: 
 SHOULD REMOVE: The results section should contain images of your final implementation, GIFs of some part of your system
@@ -106,8 +119,15 @@ table, or a graphical plot. Also, talk about the performance qualitatively. Then
 implementation met the team’s pre-determined metrics of success. If it did, why was it successful? If it did
 not, then what could have been done instead (offer some suggestions).
 
+In order to test the system and define the success rate of the IK solver, we had multiple runs and measured how many times each of the 3 balls bounced. For a successful run, the ball would bounce until it lost all energy and balanced on the plate. The number of bounces to reach this (Row 2) was different for each ball, but was above 10 bounces. We had 10 runs for each of the 3 balls, for a total of 30 runs. The success rate and average number of bounces seems to be higher for the Blue ball, which had a smaller diameter. For the computer that the scenes ran on, the highest success rate was 50% and the highest average number of bounces was 9.3 across all three balls.
 
+[results image slide 16] 
 
+Below is an example of a successful run with the green ball. 
+
+[video slide 17] 
+
+Overall, the implementation is close to being able to bounce/juggle a ball indefinitely. We would need to improve the IK solver in order to improve the success rate, and combine it with the bouncing of the plate in order to keep it bouncing for longer.   
 
 ## Conclusion: 
 SHOULD REMOVE: Summarize what you did, and the result that you achieved. Discuss how the work can be further developed
