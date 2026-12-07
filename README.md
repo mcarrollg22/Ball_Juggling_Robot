@@ -79,7 +79,7 @@ _Bouncing of the Plate_
 For striking the ball using the robot, there were a few key components in the system. First was the projectile motion model for the ball. The model takes in the ball's exact z-position and z-velocity and predicts the time that the ball will strike the plate using the equation below. Note: t is the predicted time, g = 9.8m/s^2.
 
 <p align="center">
-<img width="541" height="119" alt="Screenshot 2026-12-06 at 9 17 32 PM" src="https://github.com/user-attachments/assets/6d4ef5ef-ceac-4c2c-b47e-94c868061468" />
+<img width="270" height="59" alt="Screenshot 2026-12-06 at 9 17 32 PM" src="https://github.com/user-attachments/assets/6d4ef5ef-ceac-4c2c-b47e-94c868061468" />
 </p>
 
 Initially we tried using the cameras prediction of the z-positon and z-velocity of the ball but that system failed since the time step of the CoppeliaSim simulation was too slow. The data from the camera gave too sparse of readings which led to delays in the movement of the arm.
