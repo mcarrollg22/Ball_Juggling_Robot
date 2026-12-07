@@ -15,7 +15,6 @@ implementation of a certain component of the project? Did they analyze or run ex
 implementation to gather results or data? Did they help plot the data and write up the project description?
 
 ## Introduction: 
-SHOULD REMOVE: What is the motivation for choosing this problem? What ECSE 373robotics concepts are you using to solve this problem? Summarize the final deliverable (i.e. what you will eventually demo)
 
 The idea of a ball juggling robot started with wanting to involve a responsive robot with a moving object. We wanted to integrate multiple components that were covered in the course, including a vision sensor and IK solver, which resulted in using a Franka Emika Panda with a plate as an end-effector. The vision sensor is placed in the center of the plate to track the ball's movement.
 
