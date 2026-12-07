@@ -2,17 +2,14 @@
 
 ## Team Members & Roles: 
 **Maya Carroll: Impact Dynamics, Strike Control & Curved End-Effector Design**
-Modeled the balls projectile kinematics and energy conservation during ball-plate collision. Implemented minimum-jerk trajectory to sustain energy of the ball at each bounce. Designed a 12 piece cuboid paddle to decrease horizontal ball motion.
+Modeled the balls projectile kinematics and energy conservation during ball-plate collision. Implemented a minimum-jerk trajectory to sustain the energy of the ball at each bounce. Designed a 12-piece cuboid paddle to decrease horizontal ball motion.
 
 **Abnar Fatima: Inverse Kinematics, Performance Validation**
-Implemented 2 inverse kinematics solvers for Franka arm, one in joint-space another in task space. Constructed performance tests to validate simulation results.
+Implemented 2 inverse kinematics solvers for the Franka arm, one in joint-space another in task space. Constructed performance tests to validate simulation results.
 
 **Jin Kim: Ball Dynamics, Plate Orientation Control & Vision-Based State Estimate** 
 Created a projectile-based ball model accounting for restitution to calculate correct plate orientation to minimize changes in the x-y ball velocity. Created the randomized color selection for the ball and incorporated the vision sensor to collect the color and position information. 
 
-SHOULD REMOVE: Describe the roles and responsibilities of each member of your team. For example: Did they help with the
-implementation of a certain component of the project? Did they analyze or run experiments on the
-implementation to gather results or data? Did they help plot the data and write up the project description?
 
 ## Introduction: 
 
