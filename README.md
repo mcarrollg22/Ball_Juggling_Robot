@@ -32,8 +32,7 @@ Second, the plate bounce model, the robot uses the balls exact position and velo
 
 
 ## Approach: 
-SHOULD REMOVE: What are the main “building blocks” of your system? How did you implement each of them? Why did you choose to implement them this way? How did the ECSE 373 concepts you learned inform your approach to
-each part? What experiments did you conduct and what data did you gather to measure the performance
+SHOULD REMOVE: What are the main “building blocks” of your system? How did you implement each of them? Why did you choose to implement them this way? How did the ECSE 373 concepts you learned inform your approach to each part? What experiments did you conduct and what data did you gather to measure the performance
 of the system or define success? Include a summary flow chart of how different components in your
 implementation interface with each other. What messages or data are passed between components?
 
@@ -81,6 +80,18 @@ Using the information gathered from Excel and the restitution of the ball, 0.8, 
 
 _Bouncing of the Plate_
 
+What are the main “building blocks” of your system? How did you implement each of them? Why did you choose to implement them this way? How did the ECSE 373 concepts you learned inform your approach to each part? What experiments did you conduct and what data did you gather to measure the performance
+of the system or define success? Include a summary flow chart of how different components in your
+implementation interface with each other. What messages or data are passed between components?
+
+For striking the ball using the robot there were a few key components in the system. First was the projectile motion model for the ball.
+
+<p align="center">
+<img width="796" height="427" alt="Screenshot 2026-12-06 at 6 11 40 PM" src="https://github.com/user-attachments/assets/5f0cf8cf-7cb2-4f67-b456-794d44f3435a" />
+</p>
+
+
+
 
 _IK Solver_
 
@@ -93,8 +104,12 @@ table, or a graphical plot. Also, talk about the performance qualitatively. Then
 implementation met the team’s pre-determined metrics of success. If it did, why was it successful? If it did
 not, then what could have been done instead (offer some suggestions).
 
+
+
+
 ## Conclusion: 
 SHOULD REMOVE: Summarize what you did, and the result that you achieved. Discuss how the work can be further developed
 or improved in the future.
 
+_Further Developments_
 
