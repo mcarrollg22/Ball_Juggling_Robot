@@ -128,6 +128,18 @@ As a result, we decided to switch back to the previous IK solver from our ECSE 3
 We also later tried a minJerk path planner that calculates points along a minimum jerk trajectory for a given time duration. Finding the right duration took some tweaking, but this implementation led to less random motion. However, the ball would sometimes bounce out of range. In the future, we can experiment with this implementation and possibly increase the tilt for a higher success rate. 
 
 ## Results: 
+To test how effective striking the ball with  plate tilt was we compared the number of bounces the ball had with a striking arm versus a non-striking arm. A successful bounce was considered to be the ball hitting off of the top face of the plate reaching a minimum height of 0.05m from the top of the plate. This was to filter out any small leftover bounces and only count real ones. We ran a total of 30 trials for each condition.
+
+<p align="center">
+<img width="477" height="329" alt="Screenshot 2026-12-06 at 10 50 06 PM" src="https://github.com/user-attachments/assets/aad90de6-7be7-4d1e-aea5-aaf64f721ce3" />
+</p>
+
+The results show that the striking arm did slightly better on average at bouncing the ball. But the striking arm typically did one bounce worse than the non-striking arm. The striking arm was able to reach a higher maximum number of bounces than the non-striking arm most likely due to the added energy to the ball. Overall these results are not very significant at deciding which condition did better since the average bounce is differ by only 4%. The biggest issue with the striking arm during each trial was that with each strike the ball gained more xy motion than it did when the ball simply bounced off. This was due to the added energy to the ball and an imperfect tilt angle of the plate. Below is a demonstration of the striking arm and non-striking arm 
+[In the drive named robot 1, robot 2]
+
+In the future to try and improve the striking-arm system we would make the plate tilt so that the ball hits back towards the center target of the plate instead of tilting to try and minimize the ball’s xy motion. For later tests we also hope to measure how a difference in ball diameter affects the results and shows a more dramatic difference in the striking and non-striking arm.
+
+
 In order to test the system and define the success rate of the IK solver, we measured how many times each of the 3 balls bounced. For a successful run, the ball would bounce 10 times on the plate, following how the Excel calculations were conducted. We had 10 runs for each of the 3 balls, for a total of 30 runs. The success rate and average number of bounces seem to be higher for the Blue ball, which had a smaller diameter. Additionally, the Blue ball had the highest number of maximum bounces of 15. During the simulation, the highest success rate was 50%, and the highest average number of bounces was 9.3 across all three balls, which was demonstrated with the Blue ball. 
 
 Comparing this with the control, which was the IK solver with no tilt, having tilt was better. To test the control, we used our older scene code and ran 10 runs with a 0.1m diameter ball, similar to the red ball. The max number of bounces was 6, with no successful runs recorded. The ball would always end up bouncing out of reach of the robot arm. The average was 4.2 bounces. With the tilt, the statistics improved as the average number of bounces increased to 5.7 and we had more successful runs. 
