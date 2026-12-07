@@ -5,7 +5,7 @@
 Modeled the balls projectile kinematics and energy conservation during ball-plate collision. Implemented a minimum-jerk trajectory to sustain the energy of the ball at each bounce. Designed a 12-piece cuboid paddle to decrease horizontal ball motion.
 
 **Abnar Fatima: Inverse Kinematics, Performance Validation**
-Implemented 2 inverse kinematics solvers for the Franka arm, one in joint-space another in task space. Constructed performance tests to validate simulation results.
+Implemented 2 inverse kinematics solvers for the Franka arm, one in joint space and another in task space. Constructed performance tests to validate simulation results.
 
 **Jin Kim: Ball Dynamics, Plate Orientation Control & Vision-Based State Estimate** 
 Created a projectile-based ball model accounting for restitution to calculate correct plate orientation to minimize changes in the x-y ball velocity. Created the randomized color selection for the ball and incorporated the vision sensor to collect the color and position information. 
@@ -23,7 +23,7 @@ The demonstration involves two separate models, one with plate tilt and one with
 
 First, in the plate-tilt model, the robot tilts the plate based on the ball's position and velocity captured by the vision sensor. This model also includes the randomly chosen color that determines the diameter of the ball. The robot can respond to recognize the different-sized ball using the vision sensor and can adapt the calculation of the tilt angle based on that information.
 
-Second, the plate bounce model, the robot uses the balls exact position and velocity in the z-direction throughout its free fall to predict the time of impact using a simple model of projectile motion. From this time prediction the robot analyzes if the ball is within a set threshold to begin its upward striking motion otherwise the robot stays in its original position. When striking is initiated the robot uses a min-jerk path trajectory to hold plate orientation constant throughout its upward motion so that halfway through its motion the hit on the ball is completely upward.
+Second, in the plate bounce model, the robot uses the ball's exact position and velocity in the z-direction throughout its free fall to predict the time of impact using a simple model of projectile motion. From this time prediction, the robot analyzes if the ball is within a set threshold to begin its upward striking motion; otherwise, the robot stays in its original position. When striking is initiated, the robot uses a min-jerk path trajectory to hold plate orientation constant throughout its upward motion so that halfway through its motion the hit on the ball is completely upward.
 
 
 ## Approach: 
@@ -44,7 +44,7 @@ In order to confirm the mathematics, we first replicated the ball's expected beh
 <img width="938" height="527" alt="image" src="https://github.com/user-attachments/assets/7299ba30-5876-436e-b23c-78d23d63a3c4" />
 </p>
 
-Another component of the ball was randomized color, which was done through CoppeliaSim. In our project, we had three distinct colors - red, blue, and green - that each represented a different diameter as shown below. 
+Another component of the ball was randomized in color, which was done through CoppeliaSim. In our project, we had three distinct colors - red, blue, and green - that each represented a different diameter as shown below. 
 
 <p align="center">
 <img width="234" height="92" alt="image" src="https://github.com/user-attachments/assets/21736c48-e2a9-4c0c-b394-526821925ead" />
@@ -82,18 +82,18 @@ For striking the ball using the robot, there were a few key components in the sy
 <img width="270" height="59" alt="Screenshot 2026-12-06 at 9 17 32 PM" src="https://github.com/user-attachments/assets/6d4ef5ef-ceac-4c2c-b47e-94c868061468" />
 </p>
 
-Initially we tried using the cameras prediction of the z-positon and z-velocity of the ball but that system failed since the time step of the CoppeliaSim simulation was too slow. The data from the camera gave too sparse of readings which led to delays in the movement of the arm.
+Initially we tried using the camera's prediction of the z-position and z-velocity of the ball, but that system failed since the time step of the CoppeliaSim simulation was too slow. The data from the camera gave too sparse of readings which led to delays in the movement of the arm.
 
 After estimating a predicted time of impact, the program then calculates if that time is less than half of the duration (the time (seconds) it takes to complete 1 upward or downward motion). The timing had to be half of the duration before it started its motion since we want the plate to strike the ball halfway through its minimum-jerk trajectory to maximize the force of the hit on the ball. The program checks if t<= duration/2 (0.06s) and sets the goal position for the arm accordingly:
 - FALSE: zGoal = resting height + hit height
 - TRUE: zGoal = resting height
 
-note: hit height (0.04m) is the distance the arm will travel in one upward or downward motion. Resting height is the robot's initial height of the plate before the motion occurred.
+Note: hit height (0.04m) is the distance the arm will travel in one upward or downward motion. Resting height is the robot's initial height of the plate before the motion occurred.
 
 After the goal height is set, that information is sent to the minimum jerk equations to calculate the incremental next position of the plate to smoothly reach zGoal.
 
 <p align="center">
-<img width="870" height="264" alt="Screenshot 2026-12-06 at 9 40 36 PM" src="https://github.com/user-attachments/assets/be88eb02-8b03-44a5-bb79-53fba2234e12" />
+<img width="435" height="132" alt="Screenshot 2026-12-06 at 9 40 36 PM" src="https://github.com/user-attachments/assets/be88eb02-8b03-44a5-bb79-53fba2234e12" />
 </p>
 
 Note: xi = initial pose where z=resting height, xf = zGoal
@@ -116,26 +116,19 @@ As a result, we decided to switch back to the previous IK solver from our ECSE 3
 We also later tried a minJerk path planner that calculates points along a minimum jerk trajectory for a given time duration. Finding the right duration took some tweaking, but this implementation led to less random motion. However, the ball would sometimes bounce out of range. In the future, we can experiment with this implementation and possibly increase the tilt for a higher success rate. 
 
 ## Results: 
-SHOULD REMOVE: The results section should contain images of your final implementation, GIFs of some part of your system
-in action. You can embed mp4 videos of your working implementation into the page by first uploading it
-to YouTube. It should go over any quantitative data you might have gathered which can be presented as a
-table, or a graphical plot. Also, talk about the performance qualitatively. Then discuss if the
-implementation met the team’s pre-determined metrics of success. If it did, why was it successful? If it did
-not, then what could have been done instead (offer some suggestions).
-
-In order to test the system and define the success rate of the IK solver, we had multiple runs and measured how many times each of the 3 balls bounced. For a successful run, the ball would bounce until it lost all energy and balanced on the plate. The number of bounces to reach this (Row 2) was different for each ball, but was above 10 bounces. We had 10 runs for each of the 3 balls, for a total of 30 runs. The success rate and average number of bounces seems to be higher for the Blue ball, which had a smaller diameter. For the computer that the scenes ran on, the highest success rate was 50%, and the highest average number of bounces was 9.3 across all three balls.
+In order to test the system and define the success rate of the IK solver, we measured how many times each of the 3 balls bounced. For a successful run, the ball would bounce 10 times on the plate, following how the Excel calculations were conducted. We had 10 runs for each of the 3 balls, for a total of 30 runs. The success rate and average number of bounces seem to be higher for the Blue ball, which had a smaller diameter. Additionally, the Blue ball had the highest number of maximum bounces of 15. During the simulation, the highest success rate was 50%, and the highest average number of bounces was 9.3 across all three balls, which was demonstrated with the Blue ball. 
 
 <p align="center">
 <img width="866" height="445" alt="image" src="https://github.com/user-attachments/assets/1fa0f3b8-0807-45d1-9a5f-5446c9c0108a" />
 </p>
 
-Below is an example of a successful run with the green ball. Note how the color of the ball changes in the beginning of the simulation. 
+Below is an example of a successful run using the plate tilt with the green ball. Note how the color of the ball changes at the beginning of the simulation. 
 
 <p align="center">
 <img width="800" height="495" alt="ezgif com-video-to-gif-converter (11)" src="https://github.com/user-attachments/assets/68a77507-b943-4b3b-b65b-107313ca9f40" />
 </p>
 
-Overall, the implementation is close to being able to bounce/juggle a ball indefinitely. We would need to improve the IK solver in order to improve the success rate, and combine it with the bouncing of the plate in order to keep it bouncing for longer.   
+Overall, while the implementation isn't close to being able to bounce/juggle a ball indefinitely, our model was able to successfully bounce the ball 10 times. In order to increase the success rate, we would explore enhancing the IK solver and combining it with the bouncing of the plate in order to keep it bouncing for longer.
 
 ## Conclusion: 
 SHOULD REMOVE: Summarize what you did, and the result that you achieved. Discuss how the work can be further developed
