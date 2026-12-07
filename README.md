@@ -76,7 +76,10 @@ SHOULD REMOVE: What are the main “building blocks” of your system? How did y
 of the system or define success? Include a summary flow chart of how different components in your
 implementation interface with each other. What messages or data are passed between components?
 
-For striking the ball using the robot there were a few key components in the system. First was the projectile motion model for the ball.
+For striking the ball using the robot there were a few key components in the system. First was the projectile motion model for the ball. The model takes in the balls exact z-position and z-velocity and predicts the time that the ball will strike the plate using the equation below. Note: t is the predicted time, g = 9.8m/s.
+<p align="center">
+<img width="541" height="119" alt="Screenshot 2026-12-06 at 9 17 32 PM" src="https://github.com/user-attachments/assets/6d4ef5ef-ceac-4c2c-b47e-94c868061468" />
+</p>
 
 <p align="center">
 <img width="796" height="427" alt="Screenshot 2026-12-06 at 6 11 40 PM" src="https://github.com/user-attachments/assets/5f0cf8cf-7cb2-4f67-b456-794d44f3435a" />
