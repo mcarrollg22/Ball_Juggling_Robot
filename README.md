@@ -1,3 +1,4 @@
+<img width="829" height="429" alt="Screenshot 2026-12-06 at 9 57 23 PM" src="https://github.com/user-attachments/assets/89d12825-ea4c-43b4-a0cd-e2cc5b21252e" />
 # Franka Emika Panda Ball Juggling 
 
 ## Team Members & Roles: 
@@ -121,7 +122,9 @@ not, then what could have been done instead (offer some suggestions).
 
 In order to test the system and define the success rate of the IK solver, we had multiple runs and measured how many times each of the 3 balls bounced. For a successful run, the ball would bounce until it lost all energy and balanced on the plate. The number of bounces to reach this (Row 2) was different for each ball, but was above 10 bounces. We had 10 runs for each of the 3 balls, for a total of 30 runs. The success rate and average number of bounces seems to be higher for the Blue ball, which had a smaller diameter. For the computer that the scenes ran on, the highest success rate was 50% and the highest average number of bounces was 9.3 across all three balls.
 
-[results image slide 16] 
+<p align="center">
+<img width="834" height="426" alt="Screenshot 2026-12-06 at 9 57 35 PM" src="https://github.com/user-attachments/assets/e3e4e191-870f-4003-a751-f55a3e1cae17" />
+</p>
 
 Below is an example of a successful run with the green ball. 
 
