@@ -137,7 +137,7 @@ In order to test the system and define the success rate of the IK solver, we mea
 Comparing this with the control, which was the IK solver with no tilt, having tilt was better. To test the control, we used our older scene code and ran 10 runs with a 0.1m diameter ball, similar to the red ball. The max number of bounces was 6, with no successful runs recorded. The ball would always end up bouncing out of reach of the robot arm. The average was 4.2 bounces. With the tilt, the statistics improved as the average number of bounces increased to 5.7 and we had more successful runs. 
 
 <p align="center">
-<img width="284" height="175" alt="image" src="https://github.com/user-attachments/assets/5b55c16d-e8ec-4ae8-ad9e-0ff6559a5ebb" />
+<img width="568" height="350" alt="image" src="https://github.com/user-attachments/assets/5b55c16d-e8ec-4ae8-ad9e-0ff6559a5ebb" />
 </p>
 
 Below is an example of a successful run using the plate tilt with the green ball. Note how the color of the ball changes at the beginning of the simulation. 
