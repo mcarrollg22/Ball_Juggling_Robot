@@ -136,8 +136,8 @@ To test how effective striking the ball with  plate tilt was, we compared the nu
 
 The results show that the striking arm did slightly better on average at bouncing the ball. But the striking arm typically did one bounce worse than the non-striking arm. The striking arm was able to reach a higher maximum number of bounces than the non-striking arm, most likely due to the added energy to the ball. Overall, these results are not very significant in deciding which condition did better since the average bounce differs by only 4%. The biggest issue with the striking arm during each trial was that with each strike the ball gained more xy motion than it did when the ball simply bounced off. This was due to the added energy to the ball and an imperfect tilt angle of the plate. Below is a demonstration of the striking arm and non-striking arm 
 <p align="center">
-<img width="800" height="969" alt="ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/899775b6-64fe-40c4-a17e-d17200a4ca1c" />
-<img width="800" height="969" alt="ezgif com-video-to-gif-converter copy" src="https://github.com/user-attachments/assets/697aa506-f669-44b6-a1ef-4615bb0b91c7" />
+<img width="800" height="969" alt="ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/899775b6-64fe-40c4-a17e-d17200a4ca1c" width="48%">
+<img width="800" height="969" alt="ezgif com-video-to-gif-converter copy" src="https://github.com/user-attachments/assets/697aa506-f669-44b6-a1ef-4615bb0b91c7" width="48%">
 
 </p>
 
