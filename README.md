@@ -79,7 +79,7 @@ _Bouncing of the Plate_
 For striking the ball using the robot, there were a few key components in the system. First was the projectile motion model for the ball. The model takes in the ball's exact z-position and z-velocity and predicts the time that the ball will strike the plate using the equation below. Note: t is the predicted time, g = 9.8m/s^2.
 
 <p align="center">
-<img width="270" height="59" alt="Screenshot 2026-12-06 at 9 17 32 PM" src="https://github.com/user-attachments/assets/6d4ef5ef-ceac-4c2c-b47e-94c868061468" />
+<img width="135" height="29.5" alt="Screenshot 2026-12-06 at 9 17 32 PM" src="https://github.com/user-attachments/assets/6d4ef5ef-ceac-4c2c-b47e-94c868061468" />
 </p>
 
 Initially we tried using the camera's prediction of the z-position and z-velocity of the ball, but that system failed since the time step of the CoppeliaSim simulation was too slow. The data from the camera gave too sparse of readings which led to delays in the movement of the arm.
@@ -93,7 +93,7 @@ Note: hit height (0.04m) is the distance the arm will travel in one upward or do
 After the goal height is set, that information is sent to the minimum jerk equations to calculate the incremental next position of the plate to smoothly reach zGoal.
 
 <p align="center">
-<img width="435" height="132" alt="Screenshot 2026-12-06 at 9 40 36 PM" src="https://github.com/user-attachments/assets/be88eb02-8b03-44a5-bb79-53fba2234e12" />
+<img width="217" height="66" alt="Screenshot 2026-12-06 at 9 40 36 PM" src="https://github.com/user-attachments/assets/be88eb02-8b03-44a5-bb79-53fba2234e12" />
 </p>
 
 Note: xi = initial pose where z=resting height, xf = zGoal
@@ -104,9 +104,8 @@ We decided to use this approach for hitting the ball since for the ball to move 
 One major problem that was encountered was the drift of the ball when it was hit. After each hit, the ball has a small movement in the x-y direction, and at times this would cause the ball to move out of the arm's reach, causing the Jacobian in the IK solver to contain a singularity. To diminish the effects of sideways motion, we tried to have a new component at the end-effector. We designed a 12-cuboid curved bowl to place at the end of the robot arm in hopes of decreasing the ball's sideways motion during each bounce. The only problem with this model is that due to the bowl shape the height of the strike is different at each point on the bowl since the z-positions are higher at different points. Therefore, this made the simple projectile model less effective since the plate would end up striking the ball higher than its initially intended height. The other problem we found with the bowl shape is that part of the ball's energy was dissipated into its x-y motion; therefore, the total energy conserved was less, causing the ball to bounce less.
 
 <p align="center">
-<img width="800" height="634" alt="ezgif com-video-to-gif-converter (8)" src="https://github.com/user-attachments/assets/01ff29a2-a181-4069-a1b2-a8bf8b13a6fd" />
-
-<img width="384" height="382" alt="Screenshot 2026-12-06 at 10 21 10 PM" src="https://github.com/user-attachments/assets/ba6869a3-5b76-4222-abe3-58b031342d32" />
+  <img width="400" height="317" alt="ezgif com-video-to-gif-converter (8)" src="https://github.com/user-attachments/assets/01ff29a2-a181-4069-a1b2-a8bf8b13a6fd" />
+  <img width="384" height="382" alt="Screenshot 2026-12-06 at 10 21 10 PM" src="https://github.com/user-attachments/assets/ba6869a3-5b76-4222-abe3-58b031342d32" />
 </p>
 
 The other approach to decrease the ball's sideways motion was implementing the plate tilt explained above. This model in practice worked with the ball striking the plate but the resulting motion of the ball due to the plate tilt was more pronounced due to the added energy to the ball.
