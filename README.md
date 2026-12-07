@@ -93,7 +93,7 @@ Note: hit height (0.04m) is the distance the arm will travel in one upward or do
 After the goal height is set, that information is sent to the minimum jerk equations to calculate the incremental next position of the plate to smoothly reach zGoal.
 
 <p align="center">
-<img width="217" height="66" alt="Screenshot 2026-12-06 at 9 40 36 PM" src="https://github.com/user-attachments/assets/be88eb02-8b03-44a5-bb79-53fba2234e12" />
+<img width="325" height="99" alt="Screenshot 2026-12-06 at 9 40 36 PM" src="https://github.com/user-attachments/assets/be88eb02-8b03-44a5-bb79-53fba2234e12" />
 </p>
 
 Note: xi = initial pose where z=resting height, xf = zGoal
@@ -108,6 +108,10 @@ One major problem that was encountered was the drift of the ball when it was hit
   <img width="148" height="120" alt="image" src="https://github.com/user-attachments/assets/483b6163-df0e-45ea-9834-f07e76d9a1c2" />
 </p>
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/30b0d5d3-97e7-4434-8a46-a64b091600d9" alt="Description of the first image" width="48%">
+  <img src="https://github.com/user-attachments/assets/483b6163-df0e-45ea-9834-f07e76d9a1c2" alt="Description of the second image" width="48%">
+</p>
 The other approach to decrease the ball's sideways motion was implementing the plate tilt explained above. This model in practice worked with the ball striking the plate, but the resulting motion of the ball due to the plate tilt was more pronounced due to the added energy to the ball.
 
 To test how effective striking the ball with the plate tilt was, we compared the number of bounces the ball had with a striking arm versus a non-striking arm. A successful bounce was considered to be the ball hitting off of the top face of the plate with the arm not in a gimbal lock. The summary of these findings can be found in the results section below.
