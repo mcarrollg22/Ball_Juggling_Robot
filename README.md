@@ -84,14 +84,11 @@ For striking the ball using the robot, there were a few key components in the sy
 
 Initially we tried using the cameras prediction of the z-positon and z-velocity of the ball but that system failed since the time step of the CoppeliaSim simulation was too slow. The data from the camera gave too sparse of readings which led to delays in the movement of the arm.
 
-
 After estimating a predicted time of impact, the program then calculates if that time is less than half of the duration (the time (seconds) it takes to complete 1 upward or downward motion). The timing had to be half of the duration before it started its motion since we want the plate to strike the ball halfway through its minimum-jerk trajectory to maximize the force of the hit on the ball. The program checks if t<= duration/2 (0.06s) and sets the goal position for the arm accordingly:
 - FALSE: zGoal = resting height + hit height
 - TRUE: zGoal = resting height
 
-
 note: hit height (0.04m) is the distance the arm will travel in one upward or downward motion. Resting height is the robot's initial height of the plate before the motion occurred.
-
 
 After the goal height is set, that information is sent to the minimum jerk equations to calculate the incremental next position of the plate to smoothly reach zGoal.
 
