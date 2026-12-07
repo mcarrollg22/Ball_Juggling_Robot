@@ -104,8 +104,8 @@ We decided to use this approach for hitting the ball since for the ball to move 
 One major problem that was encountered was the drift of the ball when it was hit. After each hit, the ball has a small movement in the x-y direction, and at times this would cause the ball to move out of the arm's reach, causing the Jacobian in the IK solver to contain a singularity. To diminish the effects of sideways motion, we tried to have a new component at the end-effector. We designed a 12-cuboid curved bowl to place at the end of the robot arm in hopes of decreasing the ball's sideways motion during each bounce. The only problem with this model is that due to the bowl shape the height of the strike is different at each point on the bowl since the z-positions are higher at different points. Therefore, this made the simple projectile model less effective since the plate would end up striking the ball higher than its initially intended height. The other problem we found with the bowl shape is that part of the ball's energy was dissipated into its x-y motion; therefore, the total energy conserved was less, causing the ball to bounce less.
 
 <p align="center">
-  <img src ="ezgif com-video-to-gif-converter (8)" src="https://github.com/user-attachments/assets/01ff29a2-a181-4069-a1b2-a8bf8b13a6fd" width = "60%" />
-  <img src ="Screenshot 2026-12-06 at 10 21 10 PM" src="https://github.com/user-attachments/assets/ba6869a3-5b76-4222-abe3-58b031342d32" width = "40%" />
+  <img width="800" height="634" alt="ezgif com-video-to-gif-converter (8)" src="https://github.com/user-attachments/assets/30b0d5d3-97e7-4434-8a46-a64b091600d9" />
+  <img width="148" height="120" alt="image" src="https://github.com/user-attachments/assets/483b6163-df0e-45ea-9834-f07e76d9a1c2" />
 </p>
 
 The other approach to decrease the ball's sideways motion was implementing the plate tilt explained above. This model in practice worked with the ball striking the plate, but the resulting motion of the ball due to the plate tilt was more pronounced due to the added energy to the ball.
